@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_find_friends">Find Friends</string>
+    <string name="find_friends_title">Find Friends</string>
+    <string name="find_friends_subtitle">Search for users by name and add them as friends</string>
+    <string name="find_friends_prompt">Type a name to search for users.</string>
+    <string name="prompt_search_users">Name or nickname</string>
+    <string name="action_search">Search</string>
+    <string name="action_add_friend">Add Friend</string>
+    <string name="action_request_sent">Request Sent</string>
+    <string name="label_friends">Friends</string>
+    <string name="label_nickname_quoted">Nickname: %s</string>
+    <string name="no_users_found">No users found.</string>
+    <string name="error_search_users">Could not search users. Try again.</string>
+</resources>
