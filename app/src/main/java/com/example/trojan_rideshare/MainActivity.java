@@ -62,6 +62,9 @@ public class MainActivity extends AppCompatActivity {
         MaterialButton btnJoinRequests = findViewById(R.id.btnJoinRequests);
         btnJoinRequests.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, JoinRequestsActivity.class)));
 
+        MaterialButton btnFindFriends = findViewById(R.id.btnFindFriends);
+        btnFindFriends.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, FindFriendsActivity.class)));
+
         View searchHeading = findViewById(R.id.tvSearchHeading);
         View searchSubtitle = findViewById(R.id.tvSearchSubtitle);
         View searchForm = findViewById(R.id.searchForm);
