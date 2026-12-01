@@ -320,4 +320,57 @@ public class ProfileManager {
     private static String text(String value) {
         return value == null ? "" : value;
     }
+
+    public void loadFriends(String userId, Consumer<List<User>> callback) {
+        if (userId == null || userId.isEmpty()) {
+            callback.accept(new ArrayList<>());
+            return;
+        }
+        Task<com.google.firebase.firestore.QuerySnapshot> queryOne = db.collection(FriendConnection.COLLECTION).whereEqualTo("userOneId", userId).get();
+        Task<com.google.firebase.firestore.QuerySnapshot> queryTwo = db.collection(FriendConnection.COLLECTION).whereEqualTo("userTwoId", userId).get();
+
+        Tasks.whenAllSuccess(queryOne, queryTwo)
+                .addOnSuccessListener(results -> {
+                    java.util.Set<String> friendIds = new java.util.LinkedHashSet<>();
+                    for (Object res : results) {
+                        if (res instanceof com.google.firebase.firestore.QuerySnapshot) {
+                            for (DocumentSnapshot doc : ((com.google.firebase.firestore.QuerySnapshot) res).getDocuments()) {
+                                String one = doc.getString("userOneId");
+                                String two = doc.getString("userTwoId");
+                                if (userId.equals(one) && two != null && !two.isEmpty()) {
+                                    friendIds.add(two);
+                                } else if (userId.equals(two) && one != null && !one.isEmpty()) {
+                                    friendIds.add(one);
+                                }
+                            }
+                        }
+                    }
+                    if (friendIds.isEmpty()) {
+                        callback.accept(new ArrayList<>());
+                        return;
+                    }
+                    List<Task<DocumentSnapshot>> userReads = new ArrayList<>();
+                    for (String fid : friendIds) {
+                        userReads.add(db.collection(USERS).document(fid).get());
+                    }
+                    Tasks.whenAllComplete(userReads).addOnSuccessListener(userTasks -> {
+                        List<User> friends = new ArrayList<>();
+                        for (Task<?> task : userTasks) {
+                            if (!task.isSuccessful() || !(task.getResult() instanceof DocumentSnapshot)) {
+                                continue;
+                            }
+                            DocumentSnapshot snapshot = (DocumentSnapshot) task.getResult();
+                            if (snapshot.exists()) {
+                                friends.add(toUser(snapshot));
+                            }
+                        }
+                        friends.sort(Comparator.comparing(User::getFullName, Comparator.nullsLast(Comparator.naturalOrder())));
+                        callback.accept(friends);
+                    });
+                })
+                .addOnFailureListener(e -> {
+                    Log.e(TAG, "loadFriends failed", e);
+                    callback.accept(null);
+                });
+    }
 }

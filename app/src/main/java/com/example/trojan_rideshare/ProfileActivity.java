@@ -7,9 +7,11 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.text.SimpleDateFormat;
@@ -30,6 +32,8 @@ public class ProfileActivity extends AppCompatActivity {
     private final ProfileManager profiles = new ProfileManager();
 
     private TextView tvPaymentFlag;
+    private TextView tvFriendsCount;
+    private LinearLayout friendsSlot;
     private TextView tvProfileName;
     private TextView tvProfileNickname;
     private TextView tvProfileEmail;
@@ -45,6 +49,7 @@ public class ProfileActivity extends AppCompatActivity {
     private ProgressBar progressBar;
     private String userId;
     private boolean ownProfile;
+    private List<User> cachedFriends = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,6 +70,8 @@ public class ProfileActivity extends AppCompatActivity {
         ownProfile = userId.equals(current.getId());
 
         tvPaymentFlag = findViewById(R.id.tvPaymentFlag);
+        tvFriendsCount = findViewById(R.id.tvFriendsCount);
+        friendsSlot = findViewById(R.id.friendsSlot);
         tvProfileName = findViewById(R.id.tvProfileName);
         tvProfileNickname = findViewById(R.id.tvProfileNickname);
         tvProfileEmail = findViewById(R.id.tvProfileEmail);
@@ -79,6 +86,10 @@ public class ProfileActivity extends AppCompatActivity {
         cancelledContainer = findViewById(R.id.cancelledContainer);
         progressBar = findViewById(R.id.progressBar);
         findViewById(R.id.tvBack).setOnClickListener(v -> finish());
+
+        if (friendsSlot != null) {
+            friendsSlot.setOnClickListener(v -> showFriendsDialog());
+        }
 
         if (ownProfile) {
             ((TextView) findViewById(R.id.tvProfileTitle)).setText(R.string.profile_title_own);
@@ -99,6 +110,14 @@ public class ProfileActivity extends AppCompatActivity {
         profiles.loadFlagCount(userId, count -> tvPaymentFlag.setText(count != null
                 ? getString(R.string.profile_flag_count, count)
                 : getString(R.string.profile_flag_error)));
+        profiles.loadFriends(userId, friends -> {
+            if (friends != null) {
+                cachedFriends = friends;
+                if (tvFriendsCount != null) {
+                    tvFriendsCount.setText(getString(R.string.label_friends_count, friends.size()));
+                }
+            }
+        });
         profiles.loadUser(userId, user -> {
             if (user == null) {
                 setLoading(false);
@@ -133,6 +152,43 @@ public class ProfileActivity extends AppCompatActivity {
                 showRides(rides, null);
             });
         });
+    }
+
+    private void showFriendsDialog() {
+        if (cachedFriends.isEmpty()) {
+            Toast.makeText(this, R.string.no_friends, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(R.string.friends_dialog_title);
+
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setPadding(32, 16, 32, 16);
+
+        LayoutInflater inflater = LayoutInflater.from(this);
+        for (User friend : cachedFriends) {
+            View row = inflater.inflate(android.R.layout.simple_list_item_2, container, false);
+            TextView text1 = row.findViewById(android.R.id.text1);
+            TextView text2 = row.findViewById(android.R.id.text2);
+            String name = friend.getFullName();
+            if (friend.getNickname() != null && !friend.getNickname().isEmpty() && !friend.getNickname().equals(name)) {
+                name += " (" + friend.getNickname() + ")";
+            }
+            text1.setText(name);
+            text2.setText(friend.getEmail());
+            row.setOnClickListener(v -> {
+                Intent intent = new Intent(this, ProfileActivity.class);
+                intent.putExtra(ProfileActivity.EXTRA_USER_ID, friend.getId());
+                startActivity(intent);
+            });
+            container.addView(row);
+        }
+        scroll.addView(container);
+        builder.setView(scroll);
+        builder.setPositiveButton(android.R.string.ok, null);
+        builder.show();
     }
 
     private void showUser(User user) {

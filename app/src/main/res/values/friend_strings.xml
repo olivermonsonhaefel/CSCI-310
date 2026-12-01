@@ -12,4 +12,7 @@
     <string name="label_nickname_quoted">Nickname: %s</string>
     <string name="no_users_found">No users found.</string>
     <string name="error_search_users">Could not search users. Try again.</string>
+    <string name="label_friends_count">Friends: %1$d</string>
+    <string name="friends_dialog_title">Friends List</string>
+    <string name="no_friends">No friends yet.</string>
 </resources>
