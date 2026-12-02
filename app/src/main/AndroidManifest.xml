@@ -67,6 +67,9 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".FriendRequestsActivity"
+            android:exported="false" />
+        <activity
             android:name=".BalanceActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
