@@ -15,4 +15,21 @@
     <string name="label_friends_count">Friends: %1$d</string>
     <string name="friends_dialog_title">Friends List</string>
     <string name="no_friends">No friends yet.</string>
+
+    <!-- Friend invitations screen -->
+    <string name="action_friend_requests">Friend Requests</string>
+    <string name="friend_requests_title">Friend Requests</string>
+    <string name="friend_requests_subtitle">Invitations you received and invitations you sent</string>
+    <string name="label_invitations_received">Invitations Received</string>
+    <string name="label_invitations_sent">Invitations Sent</string>
+    <string name="no_friend_invitations_received">You have no pending friend invitations.</string>
+    <string name="no_friend_invitations_sent">You have no friend invitations waiting for an answer.</string>
+    <string name="label_invited_on">Invited you %1$s</string>
+    <string name="label_sent_on">Sent %1$s</string>
+    <string name="label_invitation_status">Status: %1$s</string>
+    <string name="msg_friend_request_accepted">You and %1$s are now friends.</string>
+    <string name="msg_friend_request_rejected">Friend request rejected.</string>
+    <string name="error_accept_friend_request">Could not accept the friend request. Try again.</string>
+    <string name="error_reject_friend_request">Could not reject the friend request. Try again.</string>
+    <string name="error_load_friend_invitations">Could not load friend invitations. Try again.</string>
 </resources>

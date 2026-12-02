@@ -279,6 +279,20 @@
             app:layout_constraintTop_toBottomOf="@id/btnJoinRequests" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFriendRequests"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/usc_cardinal"
+            android:padding="14dp"
+            android:text="@string/action_friend_requests"
+            android:textColor="@color/usc_gold"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnFindFriends" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSearchRides"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -290,7 +304,7 @@
             android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnFindFriends" />
+            app:layout_constraintTop_toBottomOf="@id/btnFriendRequests" />
 
         <TextView
             android:id="@+id/tvSearchHeading"
