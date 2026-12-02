@@ -256,6 +256,23 @@ public class FriendRequestManager {
         return null;
     }
 
+    /**
+     * The requests whose status matches, in the same order. Used by the friend invitations screen
+     * to keep only the invitations that are still Pending. A null list gives an empty list.
+     */
+    static List<FriendRequest> filterByStatus(List<FriendRequest> requests, RequestStatus status) {
+        List<FriendRequest> matching = new ArrayList<>();
+        if (requests == null || status == null) {
+            return matching;
+        }
+        for (FriendRequest request : requests) {
+            if (request != null && status.name().equals(request.getStatus())) {
+                matching.add(request);
+            }
+        }
+        return matching;
+    }
+
     static void sortNewestFirst(List<FriendRequest> requests) {
         requests.sort((a, b) -> {
             Date first = a.getDateRequested();
