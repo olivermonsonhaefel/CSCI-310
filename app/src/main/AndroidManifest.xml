@@ -57,6 +57,12 @@
             android:name=".JoinRequestsActivity"
             android:exported="false" />
         <activity
+            android:name=".InviteRidersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RideInvitationsActivity"
+            android:exported="false" />
+        <activity
             android:name=".FindFriendsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
