@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_ride_invitations">Ride Invitations</string>
+    <string name="action_invite_friends">Invite Friends</string>
+    <string name="action_invite_friend">Invite</string>
+    <string name="action_decline_ride_invite">Decline</string>
+    <string name="ride_invite_pending">Invited</string>
+    <string name="ride_invite_empty">No pending ride invitations.</string>
+    <string name="ride_invite_no_friends">Add a friend before inviting someone to this ride.</string>
+    <string name="ride_invite_no_eligible_friends">All your friends are already on this ride.</string>
+    <string name="ride_invite_friends_failed">Could not load your friends. Try again.</string>
+    <string name="ride_invite_load_failed">Could not load ride invitations. Try again.</string>
+    <string name="ride_invite_unavailable_title">Ride unavailable</string>
+    <string name="ride_invite_details">Invited by %1$s\n%2$s\nDeparts %3$s</string>
+    <string name="ride_invite_sign_in">Sign in to use ride invitations.</string>
+    <string name="ride_invite_friends_only">You can only invite accepted friends.</string>
+    <string name="ride_invite_organizer_only">Only the ride organizer can invite friends.</string>
+    <string name="ride_invite_recipient_only">Only the invited friend can respond.</string>
+    <string name="ride_invite_already_pending">This friend already has a pending invitation.</string>
+    <string name="ride_invite_already_joined">This rider is already on the ride.</string>
+    <string name="ride_invite_full">This ride is full.</string>
+    <string name="ride_invite_answered">This invitation has already been answered.</string>
+    <string name="ride_invite_sent">Ride invitation sent.</string>
+    <string name="ride_invite_accepted">Invitation accepted. You joined the ride.</string>
+    <string name="ride_invite_declined">Invitation declined.</string>
+    <string name="ride_invite_send_failed">Could not send the invitation. Try again.</string>
+    <string name="ride_invite_response_failed">Could not respond to the invitation. Try again.</string>
+    <string name="ride_invite_permission_denied">You do not have permission to update this invitation.</string>
+</resources>

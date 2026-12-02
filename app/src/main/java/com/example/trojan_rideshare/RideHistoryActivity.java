@@ -389,14 +389,22 @@ public class RideHistoryActivity extends AppCompatActivity {
         MaterialButton btnStatus = view.findViewById(R.id.btnChangeStatus);
         MaterialButton btnCancel = view.findViewById(R.id.btnCancelRide);
         MaterialButton btnLeave = view.findViewById(R.id.btnLeaveRide);
+        MaterialButton btnInvite = view.findViewById(R.id.btnInviteFriends);
 
         int organizerOnly = isOrganizer && !RideManager.isFinished(ride) ? View.VISIBLE : View.GONE;
         btnEdit.setVisibility(organizerOnly);
         btnStatus.setVisibility(organizerOnly);
         btnCancel.setVisibility(organizerOnly);
         btnLeave.setVisibility(Status.COMPLETED.name().equals(ride.getRideStatus()) ? View.GONE : View.VISIBLE);
+        btnInvite.setVisibility(isOrganizer && RideInvitationManager.isOpen(ride) ? View.VISIBLE : View.GONE);
 
         AlertDialog dialog = new AlertDialog.Builder(this).setView(view).create();
+        btnInvite.setOnClickListener(v -> {
+            dialog.dismiss();
+            Intent intent = new Intent(this, InviteRidersActivity.class);
+            intent.putExtra(InviteRidersActivity.EXTRA_RIDE_ID, ride.getRideID());
+            startActivity(intent);
+        });
         btnEdit.setOnClickListener(v -> {
             dialog.dismiss();
             Intent intent = new Intent(this, CreateRideActivity.class);
