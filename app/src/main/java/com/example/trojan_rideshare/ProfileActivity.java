@@ -165,19 +165,40 @@ public class ProfileActivity extends AppCompatActivity {
         ScrollView scroll = new ScrollView(this);
         LinearLayout container = new LinearLayout(this);
         container.setOrientation(LinearLayout.VERTICAL);
-        container.setPadding(32, 16, 32, 16);
+        int padding = (int) (16 * getResources().getDisplayMetrics().density);
+        container.setPadding(padding, padding, padding, padding);
 
         LayoutInflater inflater = LayoutInflater.from(this);
         for (User friend : cachedFriends) {
-            View row = inflater.inflate(android.R.layout.simple_list_item_2, container, false);
-            TextView text1 = row.findViewById(android.R.id.text1);
-            TextView text2 = row.findViewById(android.R.id.text2);
-            String name = friend.getFullName();
-            if (friend.getNickname() != null && !friend.getNickname().isEmpty() && !friend.getNickname().equals(name)) {
-                name += " (" + friend.getNickname() + ")";
+            View row = inflater.inflate(R.layout.item_friend, container, false);
+            TextView tvName = row.findViewById(R.id.tvFriendName);
+            TextView tvNickname = row.findViewById(R.id.tvFriendNickname);
+            TextView tvEmail = row.findViewById(R.id.tvFriendEmail);
+            TextView tvGradYear = row.findViewById(R.id.tvFriendGradYear);
+
+            tvName.setText(friend.getFullName());
+            String nickname = friend.getNickname();
+            if (nickname != null && !nickname.isEmpty() && !nickname.equals(friend.getFullName())) {
+                tvNickname.setText(getString(R.string.label_nickname_quoted, nickname));
+                tvNickname.setVisibility(View.VISIBLE);
+            } else {
+                tvNickname.setVisibility(View.GONE);
             }
-            text1.setText(name);
-            text2.setText(friend.getEmail());
+
+            if (friend.getEmail() != null && !friend.getEmail().isEmpty()) {
+                tvEmail.setText(friend.getEmail());
+                tvEmail.setVisibility(View.VISIBLE);
+            } else {
+                tvEmail.setVisibility(View.GONE);
+            }
+
+            if (friend.getGraduationYear() > 0) {
+                tvGradYear.setText(getString(R.string.label_graduation_year, friend.getGraduationYear()));
+                tvGradYear.setVisibility(View.VISIBLE);
+            } else {
+                tvGradYear.setVisibility(View.GONE);
+            }
+
             row.setOnClickListener(v -> {
                 Intent intent = new Intent(this, ProfileActivity.class);
                 intent.putExtra(ProfileActivity.EXTRA_USER_ID, friend.getId());
