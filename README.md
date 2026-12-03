@@ -14,6 +14,9 @@ An Android application designed for ridesharing, built for CSCI-310.
 - Send a friend request to any user in the results with **Add Friend**.
 - Tap a result to open that user's profile.
 
+### Friend List
+- View your total friend count on your profile and tap it to open a scrollable list of all your accepted friends.
+
 ### Ride Invitations
 
 - Invite friends to an upcoming ride you organize with **Invite Friends** in **My Rides**.
