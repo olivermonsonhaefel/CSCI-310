@@ -17,6 +17,11 @@ An Android application designed for ridesharing, built for CSCI-310.
 ### Friend List
 - View your total friend count on your profile and tap it to open a scrollable list of all your accepted friends.
 
+### Friend Requests
+- Tap the Friend Requests button on the main screen to see pending invitations received and invitations sent.
+- Accept or reject invitations received. For accepted invitations, the users are added to each other's friend list.
+- See the status and time of an invitation sent. Tap the user to see their profile.
+
 ### Ride Invitations
 
 - Invite friends to an upcoming ride you organize with **Invite Friends** in **My Rides**.
