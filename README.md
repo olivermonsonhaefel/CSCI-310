@@ -7,6 +7,15 @@ An Android application designed for ridesharing, built for CSCI-310.
 - **Ridesharing Management**: Connect riders and drivers seamlessly.
 - **Cloud Firestore**: Real-time data storage and synchronization.
 
+## Improvements and New Features Since 2.4
+
+### Find Friends
+- Search for users by full name or nickname from the **Find Friends** button on the main screen.
+- Send a friend request to any user in the results with **Add Friend**.
+- Tap a result to open that user's profile.
+
+<!-- Add other improvements and new features here, each under its own ### heading. -->
+
 ## Tech Stack
 - **Language**: Java
 - **UI**: Android Views, Material Design 3, Edge-to-Edge support
