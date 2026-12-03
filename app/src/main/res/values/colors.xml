@@ -1,6 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="usc_cardinal">#990000</color>
-    <color name="usc_gold">#FFCC00</color>
+    <color name="usc_gold">#FFC72C</color>
+    <color name="usc_ink">#1C1917</color>
+    <color name="usc_ink_secondary">#5C5346</color>
+    <color name="screen_background">#F6F3EE</color>
+    <color name="card_stroke">#E4DCD2</color>
 </resources>

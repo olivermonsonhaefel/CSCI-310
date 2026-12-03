@@ -6,7 +6,7 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
 /**
- * Standalone search screen. The home page hosts the same form through {@link RideSearchController}.
+ * Find a Ride. The same form used to be embedded on the home screen.
  */
 public class SearchRideActivity extends AppCompatActivity {
 
@@ -15,7 +15,8 @@ public class SearchRideActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         ScreenInsets.enable(this);
         setContentView(R.layout.activity_search_ride);
-        ScreenInsets.pad(findViewById(R.id.searchScroll));
+        ScreenInsets.pad(findViewById(R.id.sectionRoot));
+        SectionNav.attach(this, R.id.nav_find);
 
         if (AuthManager.getInstance().getCurrentUser() == null) {
             startActivity(new Intent(this, LoginActivity.class));

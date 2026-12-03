@@ -5,7 +5,7 @@
     android:id="@+id/balanceRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface"
+    android:background="@color/screen_background"
     android:fillViewport="true"
     android:clipToPadding="false"
     tools:context=".BalanceActivity">
@@ -16,19 +16,10 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <ImageView
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="24dp"
-            android:contentDescription="@string/logo_desc"
-            android:src="@drawable/ic_trojan_logo" />
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:gravity="center"
             android:text="@string/balance_title"
             android:textColor="?attr/colorPrimary"
             android:textSize="28sp"
@@ -38,7 +29,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:gravity="center"
             android:text="@string/balance_subtitle"
             android:textColor="?android:attr/textColorSecondary"
             android:textSize="16sp" />
@@ -51,7 +41,7 @@
             android:visibility="gone"
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp"
-            app:strokeColor="@color/usc_gold"
+            app:strokeColor="@color/card_stroke"
             app:strokeWidth="1.5dp">
             <LinearLayout
                 android:layout_width="match_parent"
@@ -90,7 +80,6 @@
             android:id="@+id/balanceProgress"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
             android:visibility="gone" />
         <TextView
@@ -106,7 +95,7 @@
             android:layout_height="wrap_content"
             android:backgroundTint="@color/usc_cardinal"
             android:text="@string/balance_refresh"
-            android:textColor="@color/usc_gold" />
+            android:textColor="@color/white" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/costPaymentProfile"
             style="@style/Widget.Material3.Button.OutlinedButton"
@@ -119,14 +108,14 @@
             android:layout_height="wrap_content"
             android:backgroundTint="@color/usc_cardinal"
             android:text="@string/balance_add"
-            android:textColor="@color/usc_gold" />
+            android:textColor="@color/white" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/balanceSplit"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:backgroundTint="@color/usc_cardinal"
             android:text="@string/balance_split"
-            android:textColor="@color/usc_gold" />
+            android:textColor="@color/white" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/balanceComplete"

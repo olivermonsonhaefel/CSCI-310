@@ -24,44 +24,40 @@
             android:layout_marginTop="16dp"
             android:backgroundTint="@color/usc_cardinal"
             android:text="@string/action_edit_ride"
-            android:textColor="@color/usc_gold" />
+            android:textColor="@color/white" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnChangeStatus"
+            style="@style/Widget.Trojan.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:backgroundTint="@color/usc_cardinal"
-            android:text="@string/action_change_status"
-            android:textColor="@color/usc_gold" />
+            android:text="@string/action_change_status" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnInviteFriends"
+            style="@style/Widget.Trojan.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:backgroundTint="@color/usc_cardinal"
             android:text="@string/action_invite_friends"
-            android:textColor="@color/usc_gold"
             android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancelRide"
+            style="@style/Widget.Trojan.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:backgroundTint="@color/usc_cardinal"
-            android:text="@string/action_cancel_ride"
-            android:textColor="@color/usc_gold" />
+            android:text="@string/action_cancel_ride" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLeaveRide"
+            style="@style/Widget.Trojan.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:backgroundTint="@color/usc_cardinal"
-            android:text="@string/action_leave_ride"
-            android:textColor="@color/usc_gold" />
+            android:text="@string/action_leave_ride" />
 
     </LinearLayout>
 </ScrollView>

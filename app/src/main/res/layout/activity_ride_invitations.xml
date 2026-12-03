@@ -3,7 +3,7 @@
     android:id="@+id/rideInvitationScroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface"
+    android:background="@color/screen_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -34,7 +34,6 @@
             android:id="@+id/invitationProgress"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp" />
 
         <TextView
@@ -57,7 +56,6 @@
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
             android:text="@string/action_back" />
 

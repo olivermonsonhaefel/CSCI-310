@@ -36,7 +36,7 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
- * Search form used on the home screen. Defaults: radius 1 mile, date tomorrow,
+ * Search form for Find a Ride. Defaults: radius 1 mile, date tomorrow,
  * time window 11:00 a.m. to 1:00 p.m.
  */
 public class RideSearchController {

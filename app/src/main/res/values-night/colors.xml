@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="usc_ink">#F6F3EE</color>
+    <color name="usc_ink_secondary">#C8BBA8</color>
+    <color name="screen_background">#14110F</color>
+    <color name="card_stroke">#3A332C</color>
+</resources>

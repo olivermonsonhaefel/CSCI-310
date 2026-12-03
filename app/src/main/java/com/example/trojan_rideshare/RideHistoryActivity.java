@@ -62,7 +62,8 @@ public class RideHistoryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         ScreenInsets.enable(this);
         setContentView(R.layout.activity_ride_history);
-        ScreenInsets.pad(findViewById(R.id.historyScroll));
+        ScreenInsets.pad(findViewById(R.id.sectionRoot));
+        SectionNav.attach(this, R.id.nav_rides);
 
         authManager = AuthManager.getInstance();
         if (authManager.getCurrentUser() == null) {

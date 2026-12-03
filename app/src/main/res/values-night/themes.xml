@@ -1,7 +1,17 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+<resources>
     <style name="Base.Theme.Trojan_Rideshare" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/usc_cardinal</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/usc_gold</item>
+        <item name="colorOnSecondary">@color/usc_ink</item>
+        <item name="colorSurface">#1C1917</item>
+        <item name="colorOnSurface">@color/usc_ink</item>
+        <item name="android:colorBackground">@color/screen_background</item>
+        <item name="android:windowBackground">@color/screen_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="materialButtonStyle">@style/Widget.Trojan.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.Trojan.Card</item>
+        <item name="textInputStyle">@style/Widget.Trojan.TextInput</item>
     </style>
 </resources>

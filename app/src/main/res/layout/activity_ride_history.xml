@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/historyScroll"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/sectionRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface"
-    android:fillViewport="true"
+    android:background="@color/screen_background"
+    android:orientation="vertical"
     tools:context=".RideHistoryActivity">
+
+    <ScrollView
+        android:id="@+id/historyScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,20 +22,10 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <ImageView
-            android:id="@+id/ivLogo"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="24dp"
-            android:contentDescription="@string/logo_desc"
-            android:src="@drawable/ic_trojan_logo" />
-
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
             android:text="@string/ride_history_title"
             android:textColor="?attr/colorPrimary"
@@ -39,7 +36,6 @@
             android:id="@+id/tvSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
             android:layout_marginTop="8dp"
             android:text="@string/ride_history_subtitle"
             android:textColor="?android:attr/textColorSecondary"
@@ -49,7 +45,6 @@
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
             android:indeterminateTint="@color/usc_cardinal"
             android:visibility="gone" />
@@ -93,7 +88,7 @@
             android:layout_marginTop="12dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp"
-            app:strokeColor="@color/usc_gold"
+            app:strokeColor="@color/card_stroke"
             app:strokeWidth="1.5dp">
 
             <LinearLayout
@@ -203,14 +198,13 @@
                     android:backgroundTint="@color/usc_cardinal"
                     android:padding="12dp"
                     android:text="@string/action_search_history"
-                    android:textColor="@color/usc_gold" />
+                    android:textColor="@color/white" />
 
                 <ProgressBar
                     android:id="@+id/searchProgressBar"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="12dp"
+                            android:layout_marginTop="12dp"
                     android:indeterminateTint="@color/usc_cardinal"
                     android:visibility="gone" />
 
@@ -281,11 +275,13 @@
             android:id="@+id/tvBack"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
             android:layout_marginTop="24dp"
             android:text="@string/action_back"
             android:textColor="?attr/colorPrimary"
             android:textStyle="bold" />
 
     </LinearLayout>
-</ScrollView>
+    </ScrollView>
+
+    <include layout="@layout/include_bottom_nav" />
+</LinearLayout>

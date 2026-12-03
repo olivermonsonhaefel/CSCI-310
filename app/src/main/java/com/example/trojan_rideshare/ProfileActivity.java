@@ -28,6 +28,8 @@ import java.util.Set;
 public class ProfileActivity extends AppCompatActivity {
 
     public static final String EXTRA_USER_ID = "userId";
+    /** Set by the Profile tab so this screen shows the signed-in user. */
+    public static final String EXTRA_OWN_SECTION = "ownSection";
 
     private final ProfileManager profiles = new ProfileManager();
 
@@ -56,18 +58,7 @@ public class ProfileActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         ScreenInsets.enable(this);
         setContentView(R.layout.activity_profile);
-        ScreenInsets.pad(findViewById(R.id.profileScroll));
-
-        User current = AuthManager.getInstance().getCurrentUser();
-        if (current == null) {
-            startActivity(new Intent(this, LoginActivity.class));
-            finish();
-            return;
-        }
-
-        String requested = getIntent().getStringExtra(EXTRA_USER_ID);
-        userId = requested == null || requested.isEmpty() ? current.getId() : requested;
-        ownProfile = userId.equals(current.getId());
+        ScreenInsets.pad(findViewById(R.id.sectionRoot));
 
         tvPaymentFlag = findViewById(R.id.tvPaymentFlag);
         tvFriendsCount = findViewById(R.id.tvFriendsCount);
@@ -91,10 +82,47 @@ public class ProfileActivity extends AppCompatActivity {
             friendsSlot.setOnClickListener(v -> showFriendsDialog());
         }
 
-        if (ownProfile) {
-            ((TextView) findViewById(R.id.tvProfileTitle)).setText(R.string.profile_title_own);
-            tvPublicHint.setVisibility(View.VISIBLE);
+        if (!bindProfile(getIntent())) {
+            return;
         }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        bindProfile(intent);
+    }
+
+    /** Points the screen at the requested person. Returns false when nobody is signed in. */
+    private boolean bindProfile(Intent intent) {
+        User current = AuthManager.getInstance().getCurrentUser();
+        if (current == null) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return false;
+        }
+        boolean section = intent != null && intent.getBooleanExtra(EXTRA_OWN_SECTION, false);
+        String requested = section || intent == null ? null : intent.getStringExtra(EXTRA_USER_ID);
+        userId = requested == null || requested.isEmpty() ? current.getId() : requested;
+        ownProfile = userId.equals(current.getId());
+        TextView title = findViewById(R.id.tvProfileTitle);
+        View nav = findViewById(R.id.bottomNav);
+        if (ownProfile) {
+            title.setText(R.string.profile_title_own);
+            tvPublicHint.setVisibility(View.VISIBLE);
+            if (nav != null) {
+                nav.setVisibility(View.VISIBLE);
+            }
+            SectionNav.attach(this, R.id.nav_profile);
+        } else {
+            title.setText(R.string.profile_title);
+            tvPublicHint.setVisibility(View.GONE);
+            if (nav != null) {
+                nav.setVisibility(View.GONE);
+            }
+        }
+        return true;
     }
 
     @Override

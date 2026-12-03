@@ -4,7 +4,7 @@
     android:id="@+id/mapPinRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface"
+    android:background="@color/screen_background"
     android:orientation="vertical"
     android:padding="24dp">
 
@@ -59,7 +59,7 @@
             android:backgroundTint="@color/usc_cardinal"
             android:enabled="false"
             android:text="@string/action_use_places"
-            android:textColor="@color/usc_gold" />
+            android:textColor="@color/white" />
     </LinearLayout>
 
     <ProgressBar

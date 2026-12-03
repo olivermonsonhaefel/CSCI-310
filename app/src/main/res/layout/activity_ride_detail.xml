@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface"
+    android:background="@color/screen_background"
     android:fillViewport="true"
     tools:context=".RideDetailActivity">
 
@@ -37,7 +37,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvTitle"
-            app:strokeColor="@color/usc_gold"
+            app:strokeColor="@color/card_stroke"
             app:strokeWidth="1.5dp">
 
             <TextView
@@ -129,7 +129,7 @@
             android:backgroundTint="@color/usc_cardinal"
             android:padding="12dp"
             android:text="@string/action_request_join"
-            android:textColor="@color/usc_gold"
+            android:textColor="@color/white"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilJoinNote" />
