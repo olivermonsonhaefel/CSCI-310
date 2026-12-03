@@ -19,6 +19,14 @@ An Android application designed for ridesharing, built for CSCI-310.
 - Invite friends to an upcoming ride you organize with **Invite Friends** in **My Rides**.
 - Accept or decline invites from **Ride Invitations**. Accepted rides appear in **My Rides**.
 
+### Interface
+- A bottom bar opens Home, Find a Ride, My Rides, and Profile instead of a long list of matching buttons.
+- Home keeps creating a ride as the main action and groups requests, friends, and payments underneath it.
+- Screens share the same cards, type, and buttons, with white text on the cardinal button so labels stay easy to read.
+
+### Map selection
+- Riders can choose a ride's start and destination by placing both points on a map.
+
 <!-- Add other improvements and new features here, each under its own ### heading. -->
 
 ## Tech Stack
